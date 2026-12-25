@@ -1,57 +1,235 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nb">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fjordsaga</title>
+  <meta name="description" content="Bygg en vikingbygd ved fjorden, send skip til sjøs og overlev Ragnarok. / Grow a Viking village by the fjord, send longships to sea and outlast Ragnarok.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fjordsaga">
+  <meta property="og:description" content="Grow a Viking village by the fjord, send longships to sea and outlast Ragnarok.">
+  <meta property="og:url" content="https://glastinus.github.io/">
+  <meta property="og:image" content="https://glastinus.github.io/bilder/deling.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f2c4a">
+  <link rel="icon" href="bilder/ikon.png">
+  <link rel="apple-touch-icon" href="bilder/ikon.png">
   <style>
+    @font-face {
+      font-family: Almendra;
+      src: url("fonter/Almendra-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Lora;
+      src: url("fonter/Lora.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    /* The page is cut through the land: sky, fjord, village, and the soil
+       below, where the text stands. */
     :root {
-      --bg: #f3e7cf;
-      --text: #2b1d12;
-      --link: #8a4b1c;
+      color-scheme: dark;
+      --sky: #0f2c4a;
+      --soil: #2a1c12;
+      --parchment: #f1e4c8;
+      --ochre: #e2b865;
+      --ink: #2d231c;
+      --edge: clamp(1.25rem, 5vw, 4.5rem);
+      /* Plain sky above the picture. */
+      --headroom: 2.5rem;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1d140c;
-        --text: #f3e7cf;
-        --link: #e8b07a;
-      }
-    }
-    html {
-      background: var(--bg);
-    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
+      background: var(--soil);
+      color: var(--parchment);
+      font: 400 1.125rem/1.65 Lora, Georgia, serif;
     }
-    main {
-      box-sizing: border-box;
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 3rem;
-      overflow-wrap: break-word;
-    }
+
     a {
-      color: var(--link);
+      color: var(--ochre);
+      text-underline-offset: 0.2em;
+      /* The mail address breaks rather than widening the page. */
+      overflow-wrap: anywhere;
     }
+    :focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+
+    /* One language at a time once the script has chosen; both without it. */
+    html[data-lang="nb"] .en,
+    html[data-lang="en"] .nb { display: none; }
+
+    .scene { position: relative; padding-top: var(--headroom); background: var(--sky); }
+
+    /* On a narrow screen the village is wider than the page and is dragged
+       sideways, as in the game. */
+    .village {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--ochre) var(--soil);
+    }
+    .village img {
+      display: block;
+      width: auto;
+      min-width: 100%;
+      max-width: none;
+      height: max(min(76svh, 42rem), calc(100vw / 2.25));
+      aspect-ratio: 9 / 4;
+    }
+
+    /* The sky deepens upwards into the page's own, so the title can be read
+       over any part of the picture. */
+    .sky {
+      position: absolute;
+      inset: 0 0 auto;
+      padding: 1rem var(--edge) 3rem;
+      background: linear-gradient(rgb(15 44 74) calc(var(--headroom) + 0.25rem), rgb(15 44 74 / 0.8) 72%, rgb(15 44 74 / 0));
+      pointer-events: none;
+    }
+    .sky a { pointer-events: auto; }
+
+    .languages { display: flex; justify-content: flex-end; gap: 1.25rem; font-size: 1rem; }
+    .languages a { color: var(--parchment); padding: 0.4rem 0; }
+    .languages a[aria-current] { font-weight: 700; text-decoration: none; }
+
+    h1, h2 { font-family: Almendra, Georgia, serif; font-weight: 700; text-wrap: balance; }
     h1 {
-      font-size: 1.6rem;
-      line-height: 1.25;
-      margin: 1.5rem 0 0.75rem;
+      margin: 0;
+      font-size: clamp(3.75rem, 8.5vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+    }
+    .promise {
+      margin: 0.75rem 0 0;
+      max-width: 34ch;
+      font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+      line-height: 1.4;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 60ch) minmax(16rem, 24rem);
+      justify-content: space-between;
+      gap: 2.5rem 4rem;
+      padding: clamp(2rem, 5vw, 4rem) var(--edge);
+    }
+    main p { margin: 0 0 1.1em; }
+    h2 { margin: 0 0 0.6rem; font-size: 1.9rem; line-height: 1.15; }
+
+    .join {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background: var(--ochre);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .join:hover { background: var(--parchment); }
+    .steps { margin: 0 0 1.1em; padding-left: 1.4em; }
+    .steps li { margin-bottom: 0.75rem; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2.5rem;
+      padding: 0 var(--edge) 3rem;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 52rem) {
+      main { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Wide enough for the whole village. */
+    @media (min-width: 52.01rem) {
+      :root { --headroom: clamp(5rem, 7vw, 7rem); }
+      .village { overflow: hidden; }
+      .village img { width: 100%; height: auto; }
+      .sky { padding-top: 1.5rem; padding-bottom: 4.5rem; }
+      .languages { position: absolute; top: 1.25rem; right: var(--edge); }
+      .promise { max-width: none; }
     }
   </style>
 </head>
 <body>
+  <header class="scene">
+    <div class="village">
+      <img src="bilder/bygda-1600.jpg" srcset="bilder/bygda-1600.jpg 1600w, bilder/bygda-2880.jpg 2880w" sizes="(min-width: 52.01rem) 100vw, 171vh" width="2880" height="1280" alt="Bygda i Fjordsaga: et skip på beddingen, markedsboder, langhus, hov og åkrer langs fjorden, med snøfjell bak. / The village in Fjordsaga: a ship being built, market stalls, longhouses, a hov and fields along the fjord, with snowy mountains behind.">
+    </div>
+    <div class="sky">
+      <nav class="languages" aria-label="Språk / Language" hidden>
+        <a href="#nb" lang="nb">Norsk</a>
+        <a href="#en" lang="en">English</a>
+      </nav>
+      <h1>Fjordsaga</h1>
+      <p class="promise nb" lang="nb">Bygg en vikingbygd ved fjorden, send skip til sjøs og overlev Ragnarok.</p>
+      <p class="promise en" lang="en">Grow a Viking village by the fjord, send longships to sea and outlast Ragnarok.</p>
+    </div>
+  </header>
+
   <main>
-    <h1>Fjordsaga</h1>
-    <p>Dette er nettsiden for spillet Fjordsaga.</p>
-    <p lang="en">This is the website for the game Fjordsaga.</p>
-    <p><a href="personvern.html">Personvernerklæring / Privacy policy</a></p>
-    <p>Kontakt / Contact: <a href="mailto:glastinus@gmail.com">glastinus@gmail.com</a></p>
+    <section>
+      <div class="nb" lang="nb">
+        <p>Alt begynner med én gård innerst i fjorden. Du bygger langhus, åkrer og smier, og bygda vokser videre mens du er borte.</p>
+        <p>Skipene handler, utforsker og drar på tokt, fra hjemfjorden til Island, Vinland og Miklagard. Når sagaen din er stor nok, kommer Ragnarok. Da begynner du på nytt, beholder runene og kommer lenger.</p>
+        <p>Spillet er for Android og virker uten nett. Annonsene er frivillige.</p>
+      </div>
+      <div class="en" lang="en">
+        <p>It all begins with a single farm at the head of the fjord. You build longhouses, fields and smithies, and the village keeps growing while you are away.</p>
+        <p>Your ships trade, explore and raid, from the home fjord to Iceland, Vinland and Miklagard. When your saga is great enough, Ragnarok comes. You start again, keep your runes and get further.</p>
+        <p>The game is for Android and plays without a network. Ads are always optional.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="nb" lang="nb">Test spillet</span> <span class="en" lang="en">Test the game</span></h2>
+      <p class="nb" lang="nb">Du trenger en Android-telefon og Google-kontoen du bruker i Play-butikken. Logg inn med den, og ta stegene i rekkefølge:</p>
+      <p class="en" lang="en">You need an Android phone and the Google account you use in the Play Store. Sign in with it, and take the steps in order:</p>
+      <!-- Google lets only members of the group into the test, so the group comes first. -->
+      <ol class="steps">
+        <li><a class="join" href="https://groups.google.com/g/fjordsaga-android-testers"><span class="nb" lang="nb">Bli med i testgruppa</span> <span class="en" lang="en">Join the tester group</span></a></li>
+        <li><a class="join" href="https://play.google.com/apps/testing/org.entane.fjordsaga"><span class="nb" lang="nb">Bli tester og installer</span> <span class="en" lang="en">Become a tester and install</span></a></li>
+      </ol>
+      <p class="nb" lang="nb">Behold gjerne spillet installert i minst 14 dager. Da hjelper du det ut i Google Play.</p>
+      <p class="en" lang="en">Please keep the game installed for at least 14 days. That helps it get released on Google Play.</p>
+    </section>
   </main>
+
+  <footer>
+    <a href="personvern.html"><span class="nb" lang="nb">Personvernerklæring</span> <span class="en" lang="en">Privacy policy</span></a>
+    <span><span class="nb" lang="nb">Kontakt:</span> <span class="en" lang="en">Contact:</span> <a href="mailto:glastinus@gmail.com">glastinus@gmail.com</a></span>
+  </footer>
+
+  <script>
+    // The language of the visitor, or the one in the address (#nb, #en).
+    // Nothing is stored.
+    const links = document.querySelectorAll('.languages a');
+    function choose() {
+      const asked = location.hash.slice(1);
+      const lang = asked === 'nb' || asked === 'en'
+        ? asked
+        : /^(nb|nn|no|da|sv)\b/i.test(navigator.language) ? 'nb' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+      for (const link of links) {
+        if (link.lang === lang) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    document.querySelector('.languages').hidden = false;
+    addEventListener('hashchange', choose);
+    choose();
+
+    // A narrow screen starts at the longhouse, in the middle of the village.
+    const village = document.querySelector('.village');
+    village.scrollLeft = (village.scrollWidth - village.clientWidth) / 2;
+  </script>
 </body>
 </html>
